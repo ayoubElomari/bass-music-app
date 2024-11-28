@@ -1,0 +1,37 @@
+import { StyleSheet, View, Text, Pressable } from "react-native";
+import { BlurView } from "expo-blur";
+import { ThemeColors } from "../../constants/Colors";
+import { DefaultTextStyle } from "../../constants/TextStyle";
+
+export default function GlassWidgetContainer({ title, children }) {
+  return (
+    <BlurView intensity={0} tint="dark" style={styles.blurLayer}>
+      <Pressable style={styles.container}>
+        <Text style={[DefaultTextStyle(18, "Medium"), styles.widgetHeader]}>
+          {title}
+        </Text>
+        <View>{children}</View>
+      </Pressable>
+    </BlurView>
+  );
+}
+
+const styles = StyleSheet.create({
+  blurLayer: {
+    width: "90%",
+    backgroundColor: ThemeColors.components.secondary + "99",
+    borderRadius: 12,
+    overflow: "hidden",
+  },
+  container: {
+    width: "100%",
+    display: "flex",
+    justifyContent: "center",
+    gap: 10,
+    paddingTop: 20,
+    paddingBottom: 20,
+  },
+  widgetHeader: {
+    paddingHorizontal: 20,
+  },
+});

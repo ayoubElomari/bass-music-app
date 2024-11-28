@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Bass",
+    "slug": "Bass",
+    "scheme": "Bass",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/branding/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/images/branding/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#151515"
+    },
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/branding/adaptive-icon.png",
+        "backgroundColor": "#151515"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/branding/adaptive-icon.png"
+    },
+    "plugins": ["expo-router", "expo-font"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

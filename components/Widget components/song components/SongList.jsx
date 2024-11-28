@@ -1,0 +1,26 @@
+import { StyleSheet, View, ScrollView } from "react-native";
+import Song from "./Song";
+
+export default function SongList({ songs }) {
+  return (
+    <View style={styles.SongListContainer}>
+      <View style={styles.songContainer}>
+        {songs.map((song, i) => (
+          <Song key={i} songData={song} />
+        ))}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  SongListContainer: {
+    width: "100%",
+    paddingHorizontal: 20,
+  },
+  songContainer: {
+    display: "flex",
+    alignItems: "center",
+    gap: 7,
+  },
+});
