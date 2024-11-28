@@ -5,9 +5,8 @@ import {
   Poppins_500Medium,
   Poppins_700Bold,
 } from "@expo-google-fonts/poppins";
-import { Link, Redirect } from "expo-router";
-import { Text, View } from "react-native";
-import { DefaultTextStyle } from "../constants/TextStyle";
+import { Redirect } from "expo-router";
+import { View } from "react-native";
 
 export default function App() {
   const [loadedFonts] = useFonts({

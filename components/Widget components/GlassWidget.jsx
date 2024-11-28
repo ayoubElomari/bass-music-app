@@ -19,7 +19,7 @@ export default function GlassWidgetContainer({ title, children }) {
 const styles = StyleSheet.create({
   blurLayer: {
     width: "90%",
-    backgroundColor: ThemeColors.components.secondary + "99",
+    backgroundColor: ThemeColors.glass.widgets,
     borderRadius: 12,
     overflow: "hidden",
   },

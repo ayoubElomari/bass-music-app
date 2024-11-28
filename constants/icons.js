@@ -1,4 +1,37 @@
+// Dev
+export const devThumbnail = require("../assets/images/Dev/Example thumbnail.jpg");
+export const randomThumbnail = () => {
+  const thumbnails = [
+    require("../assets/images/Dev/Example thumbnail 2.jpg"),
+    require("../assets/images/Dev/Example thumbnail 3.png"),
+    require("../assets/images/Dev/Example thumbnail 4.jpg"),
+    require("../assets/images/Dev/Example thumbnail 5.jpg"),
+    require("../assets/images/Dev/Example thumbnail 6.jpg"),
+    require("../assets/images/Dev/Example thumbnail 7.jpg"),
+    require("../assets/images/Dev/Example thumbnail 8.webp"),
+  ];
+  let randomInt = 5;
+  return thumbnails[randomInt];
+};
+
+// Brand
+export const appLogo = require("../assets/images/branding/Bass-Logo.png");
+
+// Background images
+export const homeBgImg = require("../assets/images/page backgrounds/HomePage.png");
+export const searchBgImg = require("../assets/images/page backgrounds/SearchPage.png");
+export const playlistsBgImg = require("../assets/images/page backgrounds/PlaylistsPage.png");
+export const profileBgImg = require("../assets/images/page backgrounds/ProfilePage.png");
+
+// Song component icons
 export const optionDotsIcon = require("../assets/images/Other icons/option dots.png");
+export const XCloseIcon = require("../assets/images/Other icons/x icon.png");
+export const playNowIcon = require("../assets/images/Other icons/play icon.png");
+export const playNextIcon = require("../assets/images/Other icons/Play next icon.png");
+export const downloadIcon = require("../assets/images/Other icons/download icon.png");
+export const addToPlaylistIcon = require("../assets/images/Other icons/add to playlist icon.png");
+
+// Tab icons
 export const tabIcons = {
   home: [
     require("../assets/images/tab icons/home.png"),

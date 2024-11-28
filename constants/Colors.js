@@ -5,17 +5,16 @@ export const ThemeColors = {
     third: "#270588",
   },
   components: {
-    primary: "#151515",
+    primary: "#03050E",
     secondary: "#222222",
-    third: "#3F3F3F",
-    extreme: "#000000",
-    contrasting: "#FFFFFF",
-    contrastingSecondary: "#BBBBBB",
   },
   glass: {
-    primary: "#151515e7",
+    primary: "#03050Ed8",
     bgBlur: "#15151577",
+    widgets: "#13151Ea8",
     modal: "#000000e7",
+    light: "#74747415",
+    lighter: "#5A5A5Aa3",
   },
   text: {
     primary: "#FFFFFF",

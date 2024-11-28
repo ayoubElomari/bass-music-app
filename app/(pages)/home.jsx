@@ -10,39 +10,51 @@ import { ThemeColors } from "../../constants/Colors";
 import MyPlaylistsWidget from "../../components/Widgets/MyPlaylistsWidget";
 import SongListWidget from "../../components/Widgets/SongListWidget";
 import YTSongListWidget from "../../components/Widgets/YTSongListWidget";
+import { homeBgImg } from "../../constants/icons";
 
 export default function Home() {
   return (
-    <ScrollView
-      style={styles.pageScroll}
-      showsHorizontalScrollIndicator={false}
-      showsVerticalScrollIndicator={false}
+    <ImageBackground
+      source={homeBgImg}
+      style={styles.pageScrollContainer}
+      imageStyle={{
+        resizeMode: "contain",
+        opacity: 0.6,
+        transform: [{ scale: 1.05 }],
+      }}
     >
-      <ImageBackground
-        source={require("../../assets/images/page backgrounds/HomePage.png")}
-        style={styles.pageContainer}
-        imageStyle={{
-          resizeMode: "contain",
-          opacity: 0.3,
-          transform: [{ scale: 1.05 }],
-        }}
+      <ScrollView
+        style={styles.pageScroll}
+        showsHorizontalScrollIndicator={false}
+        showsVerticalScrollIndicator={false}
       >
-        {/* Playlist Bubbles */}
-        <MyPlaylistsWidget widgetTitle="My Playlists" />
+        <View
+          source={require("../../assets/images/page backgrounds/HomePage.png")}
+          style={styles.pageContainer}
+        >
+          {/* Playlist Bubbles */}
+          <MyPlaylistsWidget widgetTitle="My Playlists" />
 
-        {/* Most Listened to */}
-        <SongListWidget widgetTitle="Most listened to" />
+          {/* Most Listened to */}
+          <SongListWidget widgetTitle="Most listened to" />
 
-        {/* Recommendations */}
-        <YTSongListWidget widgetTitle="Recommended" />
-      </ImageBackground>
-    </ScrollView>
+          {/* Recommendations */}
+          <YTSongListWidget widgetTitle="Recommended" />
+        </View>
+      </ScrollView>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  pageScroll: {
+  pageScrollContainer: {
+    width: "100%",
+    height: "100%",
     backgroundColor: ThemeColors.components.primary,
+  },
+  pageScroll: {
+    width: "100%",
+    height: "100%",
   },
   pageContainer: {
     color: ThemeColors.text.primary,

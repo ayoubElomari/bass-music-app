@@ -16,7 +16,7 @@ export default function SongList({ songs }) {
 const styles = StyleSheet.create({
   SongListContainer: {
     width: "100%",
-    paddingHorizontal: 20,
+    paddingHorizontal: 10,
   },
   songContainer: {
     display: "flex",

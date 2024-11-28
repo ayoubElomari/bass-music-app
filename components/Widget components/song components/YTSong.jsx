@@ -1,14 +1,18 @@
 import { StyleSheet, Text, View, Image, Pressable } from "react-native";
 import { ThemeColors } from "../../../constants/Colors";
 import { DefaultTextStyle } from "../../../constants/TextStyle";
-import { optionDotsIcon } from "../../../constants/icons";
+import {
+  devThumbnail,
+  optionDotsIcon,
+  randomThumbnail,
+} from "../../../constants/icons";
 import { useState } from "react";
 
 export default function YTSong({ songData }) {
   const [songPressDown, setSongPressDown] = useState(false);
 
   const getThumbnail = (thumbnail) => {
-    return require("../../../assets/images/Dev/Test-thumbnail.png");
+    return randomThumbnail();
   };
 
   function YTSongPressHandler() {

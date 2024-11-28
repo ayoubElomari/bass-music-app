@@ -1,15 +1,16 @@
 import { View, Text, ImageBackground, StyleSheet } from "react-native";
 import React from "react";
 import { ThemeColors } from "../../constants/Colors";
+import { searchBgImg } from "../../constants/icons";
 
 export default function Search() {
   return (
     <ImageBackground
-      source={require("../../assets/images/page backgrounds/SearchPage.png")}
+      source={searchBgImg}
       style={styles.pageContainer}
       imageStyle={{
         resizeMode: "contain",
-        opacity: 0.3,
+        opacity: 0.6,
         transform: [{ scale: 1.1 }],
       }}
     >

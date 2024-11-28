@@ -2,15 +2,25 @@ import React, { useState } from "react";
 import { StyleSheet, View, Image, Text, Pressable } from "react-native";
 import { DefaultTextStyle } from "../../../constants/TextStyle";
 import { ThemeColors } from "../../../constants/Colors";
+import { devThumbnail, randomThumbnail } from "../../../constants/icons";
+import { router } from "expo-router";
 
 export default function PlaylistBubble({ playlistData }) {
   const [pressDown, setPressDown] = useState(false);
 
+  function pressHandler() {
+    router.navigate("playlist/1");
+  }
+
+  function getThumbnail() {
+    return randomThumbnail();
+  }
   return (
     <Pressable
       style={styles.playlistContainer}
       onPressIn={() => setPressDown(1)}
       onPressOut={() => setPressDown(0)}
+      onPress={pressHandler}
     >
       <View
         style={[
@@ -19,10 +29,7 @@ export default function PlaylistBubble({ playlistData }) {
         ]}
       >
         {/* Playlist image */}
-        <Image
-          style={styles.playlistImage}
-          source={require("../../../assets/images/Dev/Test-thumbnail.png")}
-        />
+        <Image style={styles.playlistImage} source={getThumbnail()} />
       </View>
       <Text style={DefaultTextStyle()} numberOfLines={1}>
         {playlistData.name}

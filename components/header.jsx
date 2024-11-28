@@ -1,14 +1,12 @@
-import { View, Text, Image, StyleSheet } from "react-native";
+import { Image, StyleSheet } from "react-native";
 import { ThemeColors } from "../constants/Colors";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { appLogo } from "../constants/icons";
 
-export default function Header() {
+export default function Header({ style = {} }) {
   return (
-    <SafeAreaView style={styles.headerContainer}>
-      <Image
-        source={require("../assets/images/branding/Bass-Logo.png")}
-        style={styles.logo}
-      />
+    <SafeAreaView style={[styles.headerContainer, style]}>
+      <Image source={appLogo} style={styles.logo} />
     </SafeAreaView>
   );
 }

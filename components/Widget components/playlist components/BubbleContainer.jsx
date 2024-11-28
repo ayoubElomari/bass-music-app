@@ -5,7 +5,11 @@ import { DefaultTextStyle } from "../../../constants/TextStyle";
 export default function PlaylistBubbleContainer({ playlists }) {
   return (
     <View style={styles.playlistsContainer}>
-      <ScrollView horizontal={true} style={styles.playlists}>
+      <ScrollView
+        showsHorizontalScrollIndicator={false}
+        horizontal={true}
+        style={styles.playlists}
+      >
         <View style={{ width: 10 }}></View>
         {/* Playlists */}
         {playlists.length ? (

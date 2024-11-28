@@ -1,16 +1,16 @@
 import { Stack } from "expo-router";
-import Header from "../components/header";
-import { StatusBar } from "expo-status-bar";
+import AnimatedStack from "../components/Animated navigation/animatedStack";
 
 export default function AppLayout() {
   return (
-    <>
-      <Stack
-        screenOptions={{
-          header: (props) => <Header {...props} />,
+    <AnimatedStack>
+      <Stack.Screen
+        name="playlist/[id]"
+        options={{
+          headerShown: false,
+          animation: "slide_from_right",
         }}
       />
-      <StatusBar style="dark" />
-    </>
+    </AnimatedStack>
   );
 }
