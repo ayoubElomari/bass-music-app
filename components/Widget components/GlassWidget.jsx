@@ -3,11 +3,17 @@ import { BlurView } from "expo-blur";
 import { ThemeColors } from "../../constants/Colors";
 import { DefaultTextStyle } from "../../constants/TextStyle";
 
-export default function GlassWidgetContainer({ title, children }) {
+export default function GlassWidgetContainer({ title = "", children }) {
   return (
     <BlurView intensity={0} tint="dark" style={styles.blurLayer}>
       <Pressable style={styles.container}>
-        <Text style={[DefaultTextStyle(18, "Medium"), styles.widgetHeader]}>
+        <Text
+          style={[
+            DefaultTextStyle(18, "Medium"),
+            styles.widgetHeader,
+            title == "" ? { display: "none" } : {},
+          ]}
+        >
           {title}
         </Text>
         <View>{children}</View>
@@ -21,7 +27,6 @@ const styles = StyleSheet.create({
     width: "90%",
     backgroundColor: ThemeColors.glass.widgets,
     borderRadius: 12,
-    overflow: "hidden",
   },
   container: {
     width: "100%",

@@ -20,8 +20,10 @@ import {
   playNowIcon,
   randomThumbnail,
 } from "../../../constants/icons";
+import { useHaptic } from "../../../hooks/useHaptics";
 
 export default function Song({ songData }) {
+  const songOptionsHapticFeedback = useHaptic("light");
   const [songPressDown, setSongPressDown] = useState(false);
   const [optionsPressDown, setOptionsPressDown] = useState(false);
   const [optionButtonPressed, setOptionsButtonsPressed] = useState(-1);
@@ -30,7 +32,7 @@ export default function Song({ songData }) {
     return "3:45";
   };
   const getThumbnail = (thumbnailPath) => {
-    return randomThumbnail();
+    return randomThumbnail(2);
   };
   function songPressHandler() {
     console.log("Song Pressed!");
@@ -45,6 +47,7 @@ export default function Song({ songData }) {
   function optionPressHandler() {
     if (!showSongOptions) {
       openOptions();
+      songOptionsHapticFeedback();
     } else {
       closeOptions();
     }
@@ -53,17 +56,17 @@ export default function Song({ songData }) {
     Animated.timing(optionsBgColor, {
       toValue: 100,
       useNativeDriver: false,
-      duration: 100,
+      duration: 150,
     }).start();
     Animated.timing(optionsHeight, {
       toValue: 110,
       useNativeDriver: false,
-      duration: 100,
+      duration: 150,
     }).start();
     Animated.timing(optionsPaddingTop, {
       toValue: 10,
       useNativeDriver: false,
-      duration: 100,
+      duration: 150,
     }).start();
     setShowSongOptions(!showSongOptions);
   }

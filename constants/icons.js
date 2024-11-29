@@ -1,6 +1,6 @@
 // Dev
 export const devThumbnail = require("../assets/images/Dev/Example thumbnail.jpg");
-export const randomThumbnail = () => {
+export const randomThumbnail = (idx = -1) => {
   const thumbnails = [
     require("../assets/images/Dev/Example thumbnail 2.jpg"),
     require("../assets/images/Dev/Example thumbnail 3.png"),
@@ -10,12 +10,13 @@ export const randomThumbnail = () => {
     require("../assets/images/Dev/Example thumbnail 7.jpg"),
     require("../assets/images/Dev/Example thumbnail 8.webp"),
   ];
-  let randomInt = 5;
-  return thumbnails[randomInt];
+  let randomInt = 4;
+  return thumbnails[idx == -1 ? randomInt : idx];
 };
 
 // Brand
 export const appLogo = require("../assets/images/branding/Bass-Logo.png");
+export const appIcon = require("../assets/images/branding/Bass-Logo-Icon.png");
 
 // Background images
 export const homeBgImg = require("../assets/images/page backgrounds/HomePage.png");

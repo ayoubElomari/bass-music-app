@@ -1,10 +1,4 @@
-import {
-  View,
-  Text,
-  ImageBackground,
-  StyleSheet,
-  ScrollView,
-} from "react-native";
+import { View, ImageBackground, StyleSheet, ScrollView } from "react-native";
 import React from "react";
 import { ThemeColors } from "../../constants/Colors";
 import MyPlaylistsWidget from "../../components/Widgets/MyPlaylistsWidget";
@@ -28,10 +22,7 @@ export default function Home() {
         showsHorizontalScrollIndicator={false}
         showsVerticalScrollIndicator={false}
       >
-        <View
-          source={require("../../assets/images/page backgrounds/HomePage.png")}
-          style={styles.pageContainer}
-        >
+        <View style={styles.pageContainer}>
           {/* Playlist Bubbles */}
           <MyPlaylistsWidget widgetTitle="My Playlists" />
 

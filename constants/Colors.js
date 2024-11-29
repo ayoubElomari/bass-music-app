@@ -7,6 +7,7 @@ export const ThemeColors = {
   components: {
     primary: "#03050E",
     secondary: "#222222",
+    light: "#fff",
   },
   glass: {
     primary: "#03050Ed8",

@@ -6,17 +6,18 @@ import {
   ScrollView,
   Animated,
   useAnimatedValue,
-  BackHandler,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import { appLogo, devThumbnail, randomThumbnail } from "../../constants/icons";
+import { appIcon, randomThumbnail } from "../../constants/icons";
 import SongList from "../../components/Widget components/song components/SongList";
 import Header from "../../components/header";
 import { DefaultTextStyle } from "../../constants/TextStyle";
 import { ThemeColors } from "../../constants/Colors";
+import { useState } from "react";
 
 export default function PlaylistPage() {
   const scrollAnimationValue = useAnimatedValue(0);
+  const songContainerGradientOpacity = useAnimatedValue(1);
 
   function scrollHandler(e) {
     let scrollY = e.nativeEvent.contentOffset.y;
@@ -30,6 +31,23 @@ export default function PlaylistPage() {
       Animated.timing(scrollAnimationValue, {
         toValue: 0,
         duration: 100,
+        useNativeDriver: false,
+      }).start();
+    }
+
+    // Handeling scrolling to the very bottom to hide the shade
+    let mHeight = e.nativeEvent.layoutMeasurement.height;
+    let cSize = e.nativeEvent.contentSize.height;
+    if (Math.ceil(mHeight + scrollY + 20) >= cSize) {
+      Animated.timing(songContainerGradientOpacity, {
+        toValue: 0,
+        duration: 50,
+        useNativeDriver: false,
+      }).start();
+    } else {
+      Animated.timing(songContainerGradientOpacity, {
+        toValue: 1,
+        duration: 50,
         useNativeDriver: false,
       }).start();
     }
@@ -278,13 +296,22 @@ export default function PlaylistPage() {
           <View
             style={[styles.horizantalPadding, styles.horizantalPaddingBottom]}
           >
-            <Image source={appLogo} style={styles.appLogo} />
+            <Image source={appIcon} style={styles.appLogo} />
           </View>
         </ScrollView>
-        <LinearGradient
-          colors={["#0000", ThemeColors.glass.primary]}
-          style={styles.playlistVignette}
-        ></LinearGradient>
+        <Animated.View
+          style={[
+            styles.playlistVignetteContainer,
+            {
+              opacity: songContainerGradientOpacity,
+            },
+          ]}
+        >
+          <LinearGradient
+            colors={["#0000", ThemeColors.glass.primary]}
+            style={styles.playlistVignette}
+          ></LinearGradient>
+        </Animated.View>
       </Animated.View>
     </View>
   );
@@ -332,12 +359,16 @@ const styles = StyleSheet.create({
   playlistSongs: {
     paddingHorizontal: 0,
   },
-  playlistVignette: {
+  playlistVignetteContainer: {
     position: "absolute",
     width: "100%",
     height: "20%",
     bottom: 0,
     pointerEvents: "none",
+  },
+  playlistVignette: {
+    width: "100%",
+    height: "100%",
   },
   horizantalPadding: {
     height: 15,
@@ -350,7 +381,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   appLogo: {
-    width: 110,
+    width: 50,
     objectFit: "contain",
   },
 });

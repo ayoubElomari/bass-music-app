@@ -12,7 +12,7 @@ export default function YTSong({ songData }) {
   const [songPressDown, setSongPressDown] = useState(false);
 
   const getThumbnail = (thumbnail) => {
-    return randomThumbnail();
+    return randomThumbnail(1);
   };
 
   function YTSongPressHandler() {
