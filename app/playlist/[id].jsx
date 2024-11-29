@@ -13,7 +13,6 @@ import SongList from "../../components/Widget components/song components/SongLis
 import Header from "../../components/header";
 import { DefaultTextStyle } from "../../constants/TextStyle";
 import { ThemeColors } from "../../constants/Colors";
-import { useState } from "react";
 
 export default function PlaylistPage() {
   const scrollAnimationValue = useAnimatedValue(0);

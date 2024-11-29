@@ -18,7 +18,7 @@ export default function Home() {
       imageStyle={{
         resizeMode: "contain",
         opacity: 0.6,
-        transform: [{ scale: 1.1 }],
+        transform: [{ scale: 1.1 }, { translateY: "-7%" }],
       }}
     >
       <ScrollView

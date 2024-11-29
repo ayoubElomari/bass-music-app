@@ -17,6 +17,12 @@ export const ThemeColors = {
     light: "#74747415",
     lighter: "#5A5A5Aa3",
   },
+  searchKeywords: {
+    previousSearch: "#C9004615",
+    suggested: "#FFFFFF15",
+    borderPreviousSearch: "#C90046CA",
+    borderSuggested: "#FFFFFFCA",
+  },
   text: {
     primary: "#FFFFFF",
     secondary: "#BBBBBB",

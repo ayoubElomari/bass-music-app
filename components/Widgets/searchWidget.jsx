@@ -3,7 +3,7 @@ import SearchContainer from "../Widget components/search components/searchContai
 
 export default function SearchWidget() {
   return (
-    <GlassWidgetContainer title={"yo"}>
+    <GlassWidgetContainer>
       <SearchContainer />
     </GlassWidgetContainer>
   );

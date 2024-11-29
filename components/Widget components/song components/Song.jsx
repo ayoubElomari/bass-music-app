@@ -44,10 +44,12 @@ export default function Song({ songData }) {
   const optionsHeight = useAnimatedValue(45);
   const optionsPaddingTop = useAnimatedValue(0);
 
-  function optionPressHandler() {
+  function optionPressHandler(_, hapticFeedback) {
     if (!showSongOptions) {
       openOptions();
-      songOptionsHapticFeedback();
+      if (hapticFeedback) {
+        songOptionsHapticFeedback();
+      }
     } else {
       closeOptions();
     }
@@ -113,7 +115,7 @@ export default function Song({ songData }) {
           }}
           onPress={songPressHandler}
           delayLongPress={400}
-          onLongPress={optionPressHandler}
+          onLongPress={(_) => optionPressHandler(_, true)}
           style={styles.songImageContainer}
         >
           {/* Playlist image */}
@@ -141,7 +143,7 @@ export default function Song({ songData }) {
           }}
           onPress={!showSongOptions ? songPressHandler : () => 0}
           delayLongPress={400}
-          onLongPress={optionPressHandler}
+          onLongPress={(_) => optionPressHandler(_, true)}
           style={styles.songDetails}
         >
           <Text

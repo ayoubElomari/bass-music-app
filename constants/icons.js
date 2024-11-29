@@ -24,6 +24,9 @@ export const searchBgImg = require("../assets/images/page backgrounds/SearchPage
 export const playlistsBgImg = require("../assets/images/page backgrounds/PlaylistsPage.png");
 export const profileBgImg = require("../assets/images/page backgrounds/ProfilePage.png");
 
+// Searchbar
+export const searchIcon = require("../assets/images/Other icons/search icon black.png");
+
 // Song component icons
 export const optionDotsIcon = require("../assets/images/Other icons/option dots.png");
 export const XCloseIcon = require("../assets/images/Other icons/x icon.png");
