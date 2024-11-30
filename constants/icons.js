@@ -27,13 +27,16 @@ export const profileBgImg = require("../assets/images/page backgrounds/ProfilePa
 // Searchbar
 export const searchIcon = require("../assets/images/Other icons/search icon black.png");
 
+// playlist components
+export const goToIcon = require("../assets/images/Other icons/go to Icon.png");
+
 // Song component icons
 export const optionDotsIcon = require("../assets/images/Other icons/option dots.png");
 export const XCloseIcon = require("../assets/images/Other icons/x icon.png");
 export const playNowIcon = require("../assets/images/Other icons/play icon.png");
 export const playNextIcon = require("../assets/images/Other icons/Play next icon.png");
 export const downloadIcon = require("../assets/images/Other icons/download icon.png");
-export const addToPlaylistIcon = require("../assets/images/Other icons/add to playlist icon.png");
+export const addIcon = require("../assets/images/Other icons/add to playlist icon.png");
 
 // Tab icons
 export const tabIcons = {

@@ -1,7 +1,7 @@
 import { View, ImageBackground, StyleSheet, ScrollView } from "react-native";
 import React from "react";
 import { ThemeColors } from "../../constants/Colors";
-import MyPlaylistsWidget from "../../components/Widgets/MyPlaylistsWidget";
+import PlaylistsWidget from "../../components/Widgets/PlaylistsWidget";
 import SongListWidget from "../../components/Widgets/SongListWidget";
 import YTSongListWidget from "../../components/Widgets/YTSongListWidget";
 import { homeBgImg } from "../../constants/icons";
@@ -13,8 +13,8 @@ export default function Home() {
       style={styles.pageScrollContainer}
       imageStyle={{
         resizeMode: "contain",
-        opacity: 0.6,
-        transform: [{ scale: 1.05 }],
+        opacity: 0.7,
+        transform: [{ translateY: "10%" }],
       }}
     >
       <ScrollView
@@ -24,7 +24,7 @@ export default function Home() {
       >
         <View style={styles.pageContainer}>
           {/* Playlist Bubbles */}
-          <MyPlaylistsWidget widgetTitle="My Playlists" />
+          <PlaylistsWidget widgetTitle="My Playlists" bubble={true} />
 
           {/* Most Listened to */}
           <SongListWidget widgetTitle="Most listened to" />

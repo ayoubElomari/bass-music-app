@@ -22,7 +22,7 @@ export default function App() {
 
   return (
     <View>
-      <Redirect href="home" />
+      <Redirect href="playlists" />
       {/* <Link href="(pages)/home" replace>
         <Text>Go to Home Page!</Text>
       </Link> */}

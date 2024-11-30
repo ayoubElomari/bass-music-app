@@ -4,11 +4,15 @@ import {
   ImageBackground,
   StyleSheet,
   ScrollView,
+  Dimensions,
 } from "react-native";
 import React from "react";
 import { ThemeColors } from "../../constants/Colors";
 import { searchBgImg } from "../../constants/icons";
 import SearchWidget from "../../components/Widgets/searchWidget";
+import PlaylistsWidget from "../../components/Widgets/PlaylistsWidget";
+import SongListWidget from "../../components/Widgets/SongListWidget";
+import YTSongListWidget from "../../components/Widgets/YTSongListWidget";
 
 export default function Home() {
   return (
@@ -18,7 +22,7 @@ export default function Home() {
       imageStyle={{
         resizeMode: "contain",
         opacity: 0.6,
-        transform: [{ scale: 1.1 }, { translateY: "-7%" }],
+        transform: [{ scale: 1.1 }],
       }}
     >
       <ScrollView
@@ -27,7 +31,17 @@ export default function Home() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.pageContainer}>
+          {/* Search */}
           <SearchWidget />
+
+          {/* Playlist Bubbles */}
+          <PlaylistsWidget widgetTitle="My Playlists" bubble={true} />
+
+          {/* Most Listened to */}
+          <SongListWidget widgetTitle="Most listened to" />
+
+          {/* Recommendations */}
+          <YTSongListWidget widgetTitle="Recommended" />
         </View>
       </ScrollView>
     </ImageBackground>
@@ -37,7 +51,7 @@ export default function Home() {
 const styles = StyleSheet.create({
   pageScrollContainer: {
     width: "100%",
-    height: "100%",
+    height: Dimensions.get("window").height,
     backgroundColor: ThemeColors.components.primary,
   },
   pageScroll: {
@@ -50,7 +64,7 @@ const styles = StyleSheet.create({
     display: "flex",
     alignItems: "center",
     paddingVertical: 10,
-    paddingBottom: 90,
+    paddingBottom: 180,
     gap: 10,
   },
 });

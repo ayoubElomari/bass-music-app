@@ -15,7 +15,9 @@ export const ThemeColors = {
     widgets: "#13151Ea8",
     modal: "#000000e7",
     light: "#74747415",
+    light2: "#5A5A5A43",
     lighter: "#5A5A5Aa3",
+    white: "#fffe",
   },
   searchKeywords: {
     previousSearch: "#C9004615",

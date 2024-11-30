@@ -12,8 +12,7 @@ import { DefaultTextStyle } from "../../../constants/TextStyle";
 import { ThemeColors } from "../../../constants/Colors";
 import {
   XCloseIcon,
-  addToPlaylistIcon,
-  devThumbnail,
+  addIcon,
   downloadIcon,
   optionDotsIcon,
   playNextIcon,
@@ -222,10 +221,7 @@ export default function Song({ songData }) {
           onPressIn={() => setOptionsButtonsPressed(2)}
           onPressOut={() => setOptionsButtonsPressed(-1)}
         >
-          <Image
-            source={addToPlaylistIcon}
-            style={songOptionStyles.optionIcons}
-          />
+          <Image source={addIcon} style={songOptionStyles.optionIcons} />
           <Text style={DefaultTextStyle(11)}>Add to</Text>
         </Pressable>
       </View>
@@ -249,7 +245,7 @@ const styles = StyleSheet.create({
     width: 45,
     height: 45,
     borderRadius: 6,
-    borderColor: "white",
+    borderColor: ThemeColors.components.light,
     borderWidth: 1,
     overflow: "hidden",
     backgroundColor: ThemeColors.components.primary,
