@@ -31,4 +31,10 @@ export const ThemeColors = {
     third: "#7D7D7D",
     contrasting: "#151515",
   },
+  songPlayer: {
+    primary: "#C90046",
+    gradient: ["#C90046", "#8900C9"],
+    light1: "#fff",
+    light2: "#fffA",
+  },
 };

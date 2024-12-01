@@ -38,6 +38,17 @@ export const playNextIcon = require("../assets/images/Other icons/Play next icon
 export const downloadIcon = require("../assets/images/Other icons/download icon.png");
 export const addIcon = require("../assets/images/Other icons/add to playlist icon.png");
 
+// Song player
+export const songPlayIcons = {
+  shuffle: require("../assets/images/Other icons/Player icons/shuffle.png"),
+  playPrevious: require("../assets/images/Other icons/Player icons/play-previous.png"),
+  playNext: require("../assets/images/Other icons/Player icons/play-next.png"),
+  cast: require("../assets/images/Other icons/Player icons/cast.png"),
+  download: require("../assets/images/Other icons/Player icons/download.png"),
+  playing: require("../assets/images/Other icons/Player icons/playing.png"),
+  paused: require("../assets/images/Other icons/Player icons/paused.png"),
+};
+
 // Tab icons
 export const tabIcons = {
   home: [

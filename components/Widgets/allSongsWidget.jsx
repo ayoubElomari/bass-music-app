@@ -6,7 +6,7 @@ import InlinePlaylistContainer from "../Widget components/playlist components/In
 export default function AllSongsWidget() {
   return (
     <GlassWidgetContainer
-      style={{ backgroundColor: "#0000", width: "95%", paddingBottom: 10 }}
+      style={{ backgroundColor: "#0000", width: "100%", paddingBottom: 15 }}
     >
       <InlinePlaylistContainer
         playlists={[{ name: "All Songs", numberOfSongs: 10000000000000 }]}

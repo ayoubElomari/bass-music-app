@@ -13,7 +13,7 @@ export default function App() {
     Light: Poppins_300Light,
     Regular: Poppins_400Regular,
     Medium: Poppins_500Medium,
-    bold: Poppins_700Bold,
+    Bold: Poppins_700Bold,
   });
 
   if (!loadedFonts) {
@@ -22,7 +22,7 @@ export default function App() {
 
   return (
     <View>
-      <Redirect href="playlists" />
+      <Redirect href="home" />
       {/* <Link href="(pages)/home" replace>
         <Text>Go to Home Page!</Text>
       </Link> */}

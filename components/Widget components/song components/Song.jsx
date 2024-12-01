@@ -20,6 +20,7 @@ import {
   randomThumbnail,
 } from "../../../constants/icons";
 import { useHaptic } from "../../../hooks/useHaptics";
+import { router } from "expo-router";
 
 export default function Song({ songData }) {
   const songOptionsHapticFeedback = useHaptic("light");
@@ -34,7 +35,7 @@ export default function Song({ songData }) {
     return randomThumbnail(2);
   };
   function songPressHandler() {
-    console.log("Song Pressed!");
+    router.navigate("Song player/player");
   }
 
   // Animation for showing and hiding options
