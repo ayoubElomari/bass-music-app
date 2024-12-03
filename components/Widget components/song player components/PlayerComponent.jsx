@@ -1,8 +1,10 @@
-import { View, Text, StyleSheet, Pressable } from "react-native";
-import React, { useState } from "react";
+import { View, Text, StyleSheet, Pressable, Dimensions } from "react-native";
+import React, { useRef, useState } from "react";
 import { DefaultTextStyle } from "../../../constants/TextStyle";
 import Controls from "./controlsComponent";
 import { ThemeColors } from "../../../constants/Colors";
+import { useHaptic } from "../../../hooks/useHaptics";
+import TimeTrack from "./timeTrack";
 
 export default function Player() {
   const [songPlaying, setSongPlaying] = useState({
@@ -12,9 +14,16 @@ export default function Player() {
   });
 
   const [trackPressed, setTrackPressed] = useState(false);
+  const timeTrackHapticFeedback = useHaptic("light");
+
+  const [timeTrackPlayedPercentage, settimeTrackPlayedPercentage] = useState(0);
 
   function getDuration() {
     return "4:15";
+  }
+  function pressInHandler() {
+    setTrackPressed(true);
+    timeTrackHapticFeedback();
   }
   return (
     <View style={styles.playerContainer}>
@@ -36,13 +45,7 @@ export default function Player() {
             {getDuration(songPlaying.duration)}
           </Text>
         </View>
-        <Pressable
-          style={[styles.timeTrack, { height: trackPressed ? 15 : 12 }]}
-          onPressIn={() => setTrackPressed(true)}
-          onPressOut={() => setTrackPressed(false)}
-        >
-          <View style={styles.timeTrackPlayed}></View>
-        </Pressable>
+        <TimeTrack />
       </View>
       <View style={styles.controlsContainer}>
         <Controls size={3} icon={"shuffle"} activeIcon={true} />
@@ -76,22 +79,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     flexDirection: "row",
     paddingRight: 1,
-  },
-  timeTrack: {
-    width: "100%",
-    backgroundColor: ThemeColors.glass.primary,
-    borderRadius: 5,
-    overflow: "hidden",
-  },
-  timeTrackPlayed: {
-    width: "50%",
-    height: "100%",
-    borderColor: ThemeColors.components.light,
-    backgroundColor: ThemeColors.brand.primary,
-    borderRightWidth: 2,
-    borderRadius: 5,
-    borderTopRightRadius: 2,
-    borderBottomRightRadius: 2,
   },
 
   controlsContainer: {
