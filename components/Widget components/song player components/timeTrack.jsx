@@ -1,69 +1,59 @@
-import { useRef, useState } from "react";
-import {
-  Pressable,
-  StyleSheet,
-  View,
-  useAnimatedValue,
-  Animated,
-} from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { Pressable, StyleSheet } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import { ThemeColors } from "../../../constants/Colors";
-import { useSharedValue } from "react-native-reanimated";
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+} from "react-native-reanimated";
+import { useHaptic } from "../../../hooks/useHaptics";
 
 export default function TimeTrack() {
+  const trackPressHapticFeedback = useHaptic("light");
   const [trackWidth, setTrackWidth] = useState(0);
-  const istrackPressed = useSharedValue(0);
-  const trackAnimationValue = useAnimatedValue(12);
+  const [isPressed, setIsPressed] = useState(false);
   const playedTrackWidth = useSharedValue(0);
 
-  const panGesture = Gesture.Pan().onUpdate((e) => {
-    if (istrackPressed.get()) {
-      if (e.x < 0) e.x = 0;
-      let newPlayedTrackWidth = (e.x / trackWidth) * 100;
-      if (newPlayedTrackWidth > 100) newPlayedTrackWidth = 100;
+  const panGesture = Gesture.Pan()
+    .onUpdate((e) => {
+      if (isPressed) {
+        if (e.x < 0) e.x = 0;
+        let newPlayedTrackWidth = (e.x / trackWidth) * 100;
+        if (newPlayedTrackWidth > 100) newPlayedTrackWidth = 100;
 
-      playedTrackWidth.value = newPlayedTrackWidth;
-    }
-  });
+        playedTrackWidth.value = newPlayedTrackWidth;
+      }
+    })
+    .runOnJS(true)
+    .onEnd(() => {
+      setIsPressed(false);
+    });
 
-  function trackPressedHandler() {
-    setTrackPressed(1);
-  }
-  function setTrackPressed(val) {
-    if (val) {
-      Animated.timing(trackAnimationValue, {
-        toValue: 15,
-        useNativeDriver: false,
-        duration: 100,
-      }).start();
-    } else {
-      Animated.timing(trackAnimationValue, {
-        toValue: 12,
-        useNativeDriver: false,
-        duration: 100,
-      }).start();
-    }
-    istrackPressed.value = val;
+  const animatedPlayedTrackWidth = useAnimatedStyle(() => ({
+    width: playedTrackWidth.value + "%",
+  }));
+
+  function trackPressHandler() {
+    if (!isPressed) trackPressHapticFeedback();
+    setIsPressed(!isPressed);
   }
   return (
     <GestureDetector gesture={panGesture}>
-      <Animated.View
+      <Pressable
         style={[
           styles.timeTrack,
           {
-            height: trackAnimationValue,
+            height: isPressed ? 15 : 12,
           },
         ]}
         onLayout={(e) => setTrackWidth(e.nativeEvent.layout.width)}
-        onTouchStart={trackPressedHandler}
+        onLongPress={trackPressHandler}
+        delayLongPress={100}
       >
         <Animated.View
-          style={[
-            styles.timeTrackPlayed,
-            { width: playedTrackWidth.get() + "%" },
-          ]}
+          style={[styles.timeTrackPlayed, animatedPlayedTrackWidth]}
         />
-      </Animated.View>
+      </Pressable>
     </GestureDetector>
   );
 }

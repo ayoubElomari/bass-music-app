@@ -1,11 +1,20 @@
-import { View, Text, StyleSheet, ImageBackground } from "react-native";
+import {
+  View,
+  Text,
+  StyleSheet,
+  ImageBackground,
+  Image,
+  ScrollView,
+} from "react-native";
 import React from "react";
 import Header from "../../components/header";
 import { ThemeColors } from "../../constants/Colors";
 import { DefaultTextStyle } from "../../constants/TextStyle";
-import { randomThumbnail } from "../../constants/icons";
+import { arrowUpIcon, randomThumbnail } from "../../constants/icons";
 import { LinearGradient } from "expo-linear-gradient";
 import Player from "../../components/Widget components/song player components/PlayerComponent";
+import SongList from "../../components/Widget components/song components/SongList";
+import Queue from "../../components/Widget components/song player components/queue";
 
 export default function SongPlayer() {
   function getThumbnail() {
@@ -33,6 +42,7 @@ export default function SongPlayer() {
         <View style={styles.playerContainer}>
           <Player />
         </View>
+        <Queue />
       </ImageBackground>
     </View>
   );
@@ -49,7 +59,9 @@ const styles = StyleSheet.create({
     height: "100%",
     objectFit: "cover",
     position: "relative",
-    backgroundPosition: "center",
+    display: "flex",
+    gap: 25,
+    justifyContent: "flex-end",
   },
   thumbnailGradient: {
     width: "100%",
@@ -59,10 +71,8 @@ const styles = StyleSheet.create({
     left: 0,
     opacity: 0.8,
   },
+
   playerContainer: {
     width: "100%",
-    height: "30%",
-    position: "absolute",
-    bottom: 0,
   },
 });

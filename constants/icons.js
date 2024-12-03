@@ -40,14 +40,17 @@ export const addIcon = require("../assets/images/Other icons/add to playlist ico
 
 // Song player
 export const songPlayIcons = {
-  shuffle: require("../assets/images/Other icons/Player icons/shuffle.png"),
-  playPrevious: require("../assets/images/Other icons/Player icons/play-previous.png"),
-  playNext: require("../assets/images/Other icons/Player icons/play-next.png"),
-  cast: require("../assets/images/Other icons/Player icons/cast.png"),
-  download: require("../assets/images/Other icons/Player icons/download.png"),
-  playing: require("../assets/images/Other icons/Player icons/playing.png"),
-  paused: require("../assets/images/Other icons/Player icons/paused.png"),
+  shuffle: require("../assets/images/Player icons/shuffle.png"),
+  playPrevious: require("../assets/images/Player icons/play-previous.png"),
+  playNext: require("../assets/images/Player icons/play-next.png"),
+  cast: require("../assets/images/Player icons/cast.png"),
+  download: require("../assets/images/Player icons/download.png"),
+  playing: require("../assets/images/Player icons/playing.png"),
+  paused: require("../assets/images/Player icons/paused.png"),
 };
+
+// Other
+export const arrowUpIcon = require("../assets/images/Other icons/arrow up icon.png");
 
 // Tab icons
 export const tabIcons = {
