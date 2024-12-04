@@ -35,7 +35,6 @@ export default function Queue() {
         if (absolutQueueHeight > 50) absolutQueueHeight = 50;
 
         queueHeight.value = absolutQueueHeight;
-        console.log(queueHeight.value + "% - ", previousHeight);
       }
     })
     .runOnJS(true)
@@ -143,7 +142,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingTop: 15,
     gap: 3,
-    height: (Dimensions.get("screen").height * 8) / 100,
+    height: (windowHeight * 8) / 100,
   },
   queueIcon: {
     height: 5,

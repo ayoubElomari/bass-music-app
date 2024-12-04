@@ -33,9 +33,9 @@ export default function TimeTrack() {
     width: playedTrackWidth.value + "%",
   }));
 
-  function trackPressHandler() {
-    if (!isPressed) trackPressHapticFeedback();
-    setIsPressed(!isPressed);
+  function trackLongPressHandler() {
+    trackPressHapticFeedback();
+    setIsPressed(true);
   }
   return (
     <GestureDetector gesture={panGesture}>
@@ -47,8 +47,9 @@ export default function TimeTrack() {
           },
         ]}
         onLayout={(e) => setTrackWidth(e.nativeEvent.layout.width)}
-        onLongPress={trackPressHandler}
+        onLongPress={trackLongPressHandler}
         delayLongPress={100}
+        onTouchEnd={() => setIsPressed(false)}
       >
         <Animated.View
           style={[styles.timeTrackPlayed, animatedPlayedTrackWidth]}
