@@ -8,7 +8,12 @@ import Animated, {
 } from "react-native-reanimated";
 import { useHaptic } from "../../../hooks/useHaptics";
 
-export default function TimeTrack() {
+export default function TimeTrack({
+  soundPosition,
+  setSoundPosition,
+  soundDuration,
+  setIsPlaying,
+}) {
   const trackPressHapticFeedback = useHaptic("light");
   const [trackWidth, setTrackWidth] = useState(0);
   const [isPressed, setIsPressed] = useState(false);
@@ -27,15 +32,27 @@ export default function TimeTrack() {
     .runOnJS(true)
     .onEnd(() => {
       setIsPressed(false);
+
+      // Updating the sound position
+      const newSoundPos = Math.round(
+        (playedTrackWidth.value * soundDuration) / 100
+      );
+      setSoundPosition(newSoundPos);
+      setIsPlaying(true);
     });
 
   const animatedPlayedTrackWidth = useAnimatedStyle(() => ({
     width: playedTrackWidth.value + "%",
   }));
 
+  useEffect(() => {
+    playedTrackWidth.value = (soundPosition / soundDuration) * 100;
+  }, [soundPosition]);
+
   function trackLongPressHandler() {
     trackPressHapticFeedback();
     setIsPressed(true);
+    setIsPlaying(false);
   }
   return (
     <GestureDetector gesture={panGesture}>

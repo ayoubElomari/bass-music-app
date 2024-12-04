@@ -5,9 +5,16 @@ import { ThemeColors } from "../../../constants/Colors";
 import { Image } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 
-export default function Controls({ icon, size, activeIcon = false }) {
+export default function Controls({
+  icon,
+  size,
+  activeIcon = false,
+  onPress = () => 0,
+  onLongPress = () => 0,
+  onPressOut = () => 0,
+  iconIdx = 0,
+}) {
   const [isActive, setIsActive] = useState(true);
-  const [isPlaying, setIsPlaying] = useState(0);
   const [isPressed, setIsPressed] = useState(false);
 
   function getGradientColors() {
@@ -19,15 +26,15 @@ export default function Controls({ icon, size, activeIcon = false }) {
       return [ThemeColors.songPlayer.light1, ThemeColors.songPlayer.light1];
   }
   function getIcon() {
-    if (size == 1) {
-      return songPlayIcons[icon[isPlaying ? 1 : 0]];
+    if (typeof icon == "string") {
+      return songPlayIcons[icon];
     }
-    return songPlayIcons[icon];
+    return songPlayIcons[icon[iconIdx]];
   }
 
   function pressHandler() {
     setIsActive(!isActive);
-    setIsPlaying(!isPlaying);
+    onPress();
   }
 
   return (
@@ -37,8 +44,12 @@ export default function Controls({ icon, size, activeIcon = false }) {
         { transform: [{ scale: isPressed ? 0.975 : 1 }] },
       ]}
       onPressIn={() => setIsPressed(1)}
-      onPressOut={() => setIsPressed(0)}
+      onPressOut={() => {
+        setIsPressed(0);
+        onPressOut();
+      }}
       onPress={pressHandler}
+      onLongPress={onLongPress}
     >
       <LinearGradient
         style={[styles.controlButton, styles["size" + size]]}
