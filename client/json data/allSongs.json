@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "title": "METAMORPHOSIS (Slowed + Reverb)",
+    "artist": "INTERWORLD",
+    "duration": 96666,
+    "downloaded": true,
+    "source": "./METAMORPHOSIS (Slowed + Reverb).mp3",
+    "thumbnail_path": ""
+  },
+  {
+    "id": 1,
+    "title": "Bad Boy (slowed + reverb)",
+    "artist": "Casca",
+    "duration": 944120,
+    "downloaded": true,
+    "source": "./Ananymous.mp3",
+    "thumbnail_path": ""
+  },
+  {
+    "id": 2,
+    "title": "【Ado】新時代 (ウタ from ONE PIECE FILM RED)",
+    "artist": "Ado",
+    "duration": 95481,
+    "downloaded": true,
+    "source": "./Anany 2.mp3",
+    "thumbnail_path": ""
+  },
+  {
+    "id": 3,
+    "title": "【LIVE映像】unravel  日本武道館 2023.8.30【Ado】",
+    "artist": "Ado",
+    "duration": 699420,
+    "downloaded": true,
+    "source": "./Ananym 3.mp3",
+    "thumbnail_path": ""
+  }
+]

@@ -1,31 +1,14 @@
+import { useContext } from "react";
 import GlassWidgetContainer from "../Widget components/GlassWidget";
 import SongList from "../Widget components/song components/SongList";
+import { allSongsContext } from "../../contexts/allSongsContext";
 
 export default function SongListWidget({ widgetTitle = "" }) {
+  const { allSongs } = useContext(allSongsContext);
+
   return (
     <GlassWidgetContainer title={widgetTitle}>
-      <SongList
-        songs={[
-          {
-            title: "CLOUDS AS WITNESSES",
-            artist: "$UICIDEBOY$",
-            duration: 180,
-            thumbnail: "",
-          },
-          {
-            title: "Starstrukk",
-            artist: "3OH!3 • Katy Perry",
-            duration: 180,
-            thumbnail: "",
-          },
-          {
-            title: "Angels In Tibet (Audio)",
-            artist: "Amaarae",
-            duration: 180,
-            thumbnail: "",
-          },
-        ]}
-      />
+      <SongList songs={allSongs} />
     </GlassWidgetContainer>
   );
 }

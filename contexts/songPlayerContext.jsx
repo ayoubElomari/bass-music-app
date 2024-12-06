@@ -1,6 +1,6 @@
 import { Audio } from "expo-av";
 import { createContext, useEffect, useState } from "react";
-import { getSongs } from "../Test Server/dbSongAccess";
+import { getSongs } from "../server/dbSongAccess";
 
 export const SongPlayerContext = createContext();
 
@@ -52,7 +52,7 @@ export function SongPlayerContextProvider({ children }) {
           }
         });
       } catch (err) {
-        console.log(err, "the err - bad url e.g.");
+        return 0;
       }
     };
     loadSound();
@@ -61,7 +61,11 @@ export function SongPlayerContextProvider({ children }) {
   // Song play/pause handler
   useEffect(() => {
     const fn = async () => {
-      if (isPlaying && sound) {
+      if (!sound) {
+        setIsPlaying(false);
+        return null;
+      }
+      if (isPlaying) {
         await sound.playAsync();
       } else {
         await sound.pauseAsync();
@@ -79,10 +83,24 @@ export function SongPlayerContextProvider({ children }) {
       : undefined;
   }, [sound]);
 
+  // Auto Deactivating autoPlay
+  useEffect(() => {
+    if (isAutoPlay) {
+      setisAutoPlay(false);
+    }
+  }, [isAutoPlay]);
+
   function getDuration(millis) {
-    let minutes = Math.floor(millis / 1000 / 60);
-    let seconds = Math.floor(millis / 1000 - minutes * 60);
-    return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+    let totalSeconds = Math.floor(millis / 1000);
+    let totalMinutes = Math.floor(totalSeconds / 60);
+    let hours = Math.floor(totalMinutes / 60);
+
+    let minutes = totalMinutes - hours * 60;
+    let seconds = totalSeconds - minutes * 60 - hours * 60 * 60;
+
+    return `${hours ? hours + ":" : ""}${minutes < 10 ? "0" : ""}${minutes}:${
+      seconds < 10 ? "0" : ""
+    }${seconds}`;
   }
 
   /* Player Controls */
@@ -92,12 +110,21 @@ export function SongPlayerContextProvider({ children }) {
     }
   }
   function updateSoundPosition(newPosition) {
+    if (!sound) return null;
     sound.setPositionAsync(newPosition);
   }
   function changeSongByIdx(idx) {
-    setSongIdx(idx % allSongsFormDB.length);
+    let moduloIdx = idx % allSongsFormDB.length;
+    if (moduloIdx < 0) moduloIdx += allSongsFormDB.length;
+
+    if (moduloIdx == songIdx) return 0;
+
+    updateSoundPosition(0);
+    setIsPlaying(false);
+    setSongIdx(moduloIdx);
   }
   function setPlaybackRate(rate) {
+    if (!sound) return null;
     sound.setRateAsync(rate);
   }
   function playSong() {
@@ -108,10 +135,10 @@ export function SongPlayerContextProvider({ children }) {
   }
   function playNext() {
     setisAutoPlay(true);
-    setSongIdx((songIdx + 1) % allSongsFormDB.length);
+    changeSongByIdx(songIdx + 1);
   }
   function playPrevious() {
-    setSongIdx((songIdx - 1) % allSongsFormDB.length);
+    changeSongByIdx(songIdx - 1);
   }
   return (
     <SongPlayerContext.Provider

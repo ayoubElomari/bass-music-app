@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import {
   StyleSheet,
   View,
@@ -21,16 +21,15 @@ import {
 } from "../../../constants/icons";
 import { useHaptic } from "../../../hooks/useHaptics";
 import { router } from "expo-router";
+import { SongPlayerContext } from "../../../contexts/songPlayerContext";
 
 export default function Song({ songData }) {
   const songOptionsHapticFeedback = useHaptic("light");
   const [songPressDown, setSongPressDown] = useState(false);
   const [optionsPressDown, setOptionsPressDown] = useState(false);
   const [optionButtonPressed, setOptionsButtonsPressed] = useState(-1);
+  const { getDuration } = useContext(SongPlayerContext);
 
-  const durationToString = (seconds) => {
-    return "3:45";
-  };
   const getThumbnail = (thumbnailPath) => {
     return randomThumbnail(2);
   };
@@ -160,8 +159,11 @@ export default function Song({ songData }) {
           </Text>
         </Pressable>
         <View style={styles.songDurationContainer}>
-          <Text style={[DefaultTextStyle(12), styles.songDuration]}>
-            {durationToString(songData.duration)}
+          <Text
+            style={[DefaultTextStyle(12), styles.songDuration]}
+            numberOfLines={1}
+          >
+            {getDuration(songData.duration)}
           </Text>
         </View>
         <Pressable
@@ -273,11 +275,13 @@ const styles = StyleSheet.create({
   },
 
   songDurationContainer: {
-    width: 30,
     height: "100%",
     display: "flex",
     justifyContent: "center",
     paddingTop: 5,
+  },
+  songDuration: {
+    textAlign: "right",
   },
 
   optionsContainer: {
