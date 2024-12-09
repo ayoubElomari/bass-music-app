@@ -17,7 +17,7 @@ import { useContext } from "react";
 import { allSongsContext } from "../../contexts/allSongsContext";
 
 export default function PlaylistPage() {
-  const { allSongs } = useContext(allSongsContext);
+  const { getAllSongs } = useContext(allSongsContext);
 
   const scrollAnimationValue = useAnimatedValue(0);
   const songContainerGradientOpacity = useAnimatedValue(1);
@@ -94,7 +94,7 @@ export default function PlaylistPage() {
       >
         <ScrollView onScroll={scrollHandler} style={styles.playlistSongs}>
           <View style={styles.horizantalPadding}></View>
-          <SongList songs={allSongs} />
+          <SongList songs={getAllSongs()} />
           <View
             style={[styles.horizantalPadding, styles.horizantalPaddingBottom]}
           >

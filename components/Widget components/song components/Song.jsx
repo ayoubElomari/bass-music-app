@@ -17,6 +17,7 @@ import {
   optionDotsIcon,
   playNextIcon,
   playNowIcon,
+  playingIcon,
   randomThumbnail,
 } from "../../../constants/icons";
 import { useHaptic } from "../../../hooks/useHaptics";
@@ -28,13 +29,31 @@ export default function Song({ songData }) {
   const [songPressDown, setSongPressDown] = useState(false);
   const [optionsPressDown, setOptionsPressDown] = useState(false);
   const [optionButtonPressed, setOptionsButtonsPressed] = useState(-1);
-  const { getDuration } = useContext(SongPlayerContext);
+  const {
+    getDuration,
+    changeSongByIdx,
+    isPlaying,
+    songDetails,
+    playSong,
+    pauseSong,
+  } = useContext(SongPlayerContext);
 
   const getThumbnail = (thumbnailPath) => {
     return randomThumbnail(2);
   };
-  function songPressHandler() {
-    router.navigate("Song player/player");
+  function songPressHandler(redirect = true) {
+    changeSongByIdx(songData.id, true);
+    if (redirect) router.navigate("Song player/player");
+  }
+  function thumbnailPressHandler() {
+    songPressHandler(!showSongOptions);
+    if (songDetails.id == songData.id && showSongOptions) {
+      if (isPlaying) {
+        pauseSong();
+      } else {
+        playSong();
+      }
+    }
   }
 
   // Animation for showing and hiding options
@@ -90,6 +109,12 @@ export default function Song({ songData }) {
     setShowSongOptions(!showSongOptions);
   }
 
+  function playNextHandler() {
+    // Add song id to queue
+  }
+  function downloadHandler() {}
+  function addToPlaylistHandler() {}
+
   return (
     <Animated.View
       style={[
@@ -112,7 +137,7 @@ export default function Song({ songData }) {
           onPressOut={() => {
             setSongPressDown(0);
           }}
-          onPress={songPressHandler}
+          onPress={thumbnailPressHandler}
           delayLongPress={400}
           onLongPress={(_) => optionPressHandler(_, true)}
           style={styles.songImageContainer}
@@ -127,7 +152,11 @@ export default function Song({ songData }) {
           />
           {/* Play song icon */}
           <Image
-            source={playNowIcon}
+            source={
+              isPlaying && songDetails.id == songData.id
+                ? playingIcon
+                : playNowIcon
+            }
             style={
               showSongOptions
                 ? songOptionStyles.playNowIcon
@@ -197,6 +226,7 @@ export default function Song({ songData }) {
           ]}
           onPressIn={() => setOptionsButtonsPressed(0)}
           onPressOut={() => setOptionsButtonsPressed(-1)}
+          onPress={playNextHandler}
         >
           <Image source={playNextIcon} style={songOptionStyles.optionIcons} />
           <Text style={DefaultTextStyle(11)}>Play Next</Text>
@@ -210,6 +240,7 @@ export default function Song({ songData }) {
           ]}
           onPressIn={() => setOptionsButtonsPressed(1)}
           onPressOut={() => setOptionsButtonsPressed(-1)}
+          onPress={downloadHandler}
         >
           <Image source={downloadIcon} style={songOptionStyles.optionIcons} />
           <Text style={DefaultTextStyle(11)}>Download</Text>
@@ -223,6 +254,7 @@ export default function Song({ songData }) {
           ]}
           onPressIn={() => setOptionsButtonsPressed(2)}
           onPressOut={() => setOptionsButtonsPressed(-1)}
+          onPress={addToPlaylistHandler}
         >
           <Image source={addIcon} style={songOptionStyles.optionIcons} />
           <Text style={DefaultTextStyle(11)}>Add to</Text>
@@ -252,13 +284,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     overflow: "hidden",
     backgroundColor: ThemeColors.components.primary,
-    position: "relative",
   },
   songImage: {
-    objectFit: "cover",
+    objectFit: "contain",
     width: "100%",
     height: "100%",
-    opacity: 0.9,
   },
 
   songDetails: {

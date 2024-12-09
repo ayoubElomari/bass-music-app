@@ -5,9 +5,13 @@ import { ThemeColors } from "../constants/Colors";
 import { tabIcons } from "../constants/icons";
 import { BlurView } from "expo-blur";
 import { DefaultTextStyle } from "../constants/TextStyle";
+import TabbarSongPlayer from "./tabbarSongPlayer";
+import { useContext } from "react";
+import { SongPlayerContext } from "../contexts/songPlayerContext";
 
 export default function Tabbar({ state, descriptors, navigation }) {
   const { buildHref } = useLinkBuilder();
+  const { songDetails } = useContext(SongPlayerContext);
 
   return (
     <BlurView
@@ -15,7 +19,15 @@ export default function Tabbar({ state, descriptors, navigation }) {
       tint="systemUltraThinMaterialDark"
       style={styles.tabBarContainer}
     >
-      <View style={styles.tabBar}>
+      <View
+        style={[
+          styles.songPlayerContainer,
+          { display: songDetails ? "flex" : "none" },
+        ]}
+      >
+        <TabbarSongPlayer />
+      </View>
+      <View style={[styles.tabBar, !songDetails ? { borderRadius: 10 } : {}]}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key];
           const label =
@@ -97,8 +109,6 @@ const styles = StyleSheet.create({
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    borderRadius: 10,
-    overflow: "hidden",
   },
   tabBar: {
     height: 60,
@@ -107,6 +117,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     width: "100%",
     justifyContent: "space-around",
+    borderBottomRightRadius: 10,
+    borderBottomLeftRadius: 10,
+    overflow: "hidden",
   },
   tabIconContainer: {
     width: 45,
@@ -122,5 +135,11 @@ const styles = StyleSheet.create({
   tabIcon: {
     height: 18,
     objectFit: "contain",
+  },
+
+  songPlayerContainer: {
+    position: "absolute",
+    width: "100%",
+    bottom: "100%",
   },
 });

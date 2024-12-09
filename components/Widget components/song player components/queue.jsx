@@ -7,7 +7,7 @@ import {
   Pressable,
   Dimensions,
 } from "react-native";
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import SongList from "../song components/SongList";
 import { ThemeColors } from "../../../constants/Colors";
 import { arrowUpIcon } from "../../../constants/icons";
@@ -17,6 +17,7 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
 } from "react-native-reanimated";
+import { allSongsContext } from "../../../contexts/allSongsContext";
 
 const windowHeight = Dimensions.get("window").height;
 
@@ -71,6 +72,13 @@ export default function Queue() {
   const animatedStyle = useAnimatedStyle(() => ({
     height: queueHeight.value + "%",
   }));
+
+  // Queue Content
+  const { getAllSongs } = useContext(allSongsContext);
+
+  function getQueue() {
+    return getAllSongs();
+  }
   return (
     <Animated.View style={[styles.queueContainer, animatedStyle]}>
       <GestureDetector gesture={panGesture}>
@@ -98,28 +106,7 @@ export default function Queue() {
         </Pressable>
       </GestureDetector>
       <ScrollView style={styles.queueBody}>
-        <SongList
-          songs={[
-            {
-              title: "CLOUDS AS WITNESSES",
-              artist: "$UICIDEBOY$",
-              duration: 180,
-              thumbnail: "",
-            },
-            {
-              title: "Starstrukk",
-              artist: "3OH!3 • Katy Perry",
-              duration: 180,
-              thumbnail: "",
-            },
-            {
-              title: "Angels In Tibet (Audio)",
-              artist: "Amaarae",
-              duration: 180,
-              thumbnail: "",
-            },
-          ]}
-        />
+        <SongList songs={getQueue()} />
       </ScrollView>
     </Animated.View>
   );

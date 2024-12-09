@@ -5,8 +5,8 @@ export default function SongList({ songs }) {
   return (
     <View style={styles.SongListContainer}>
       <View style={styles.songContainer}>
-        {songs.map((song) => (
-          <Song key={song.id} songData={song} />
+        {songs.map((song, i) => (
+          <Song key={i} songData={song} />
         ))}
       </View>
     </View>

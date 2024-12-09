@@ -4,11 +4,11 @@ import SongList from "../Widget components/song components/SongList";
 import { allSongsContext } from "../../contexts/allSongsContext";
 
 export default function SongListWidget({ widgetTitle = "" }) {
-  const { allSongs } = useContext(allSongsContext);
+  const { getAllSongs } = useContext(allSongsContext);
 
   return (
     <GlassWidgetContainer title={widgetTitle}>
-      <SongList songs={allSongs} />
+      <SongList songs={getAllSongs()} />
     </GlassWidgetContainer>
   );
 }

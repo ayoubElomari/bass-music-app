@@ -1,19 +1,19 @@
 import { Audio } from "expo-av";
-import { createContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { getSongs } from "../server/dbSongAccess";
+import { allSongsContext } from "./allSongsContext";
 
 export const SongPlayerContext = createContext();
 
 export function SongPlayerContextProvider({ children }) {
-  // DataBase access
-  const allSongsFormDB = getSongs();
+  const { getSongById, getPlaylistLength } = useContext(allSongsContext);
 
   // playnext handler right here:
   const [isAutoPlay, setisAutoPlay] = useState(false);
 
   // General player variables
-  const [songIdx, setSongIdx] = useState(0);
-  const [songDetails, setSongDetails] = useState();
+  const [songIdx, setSongIdx] = useState(-1);
+  const [songDetails, setSongDetails] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [sound, setSound] = useState();
   const [position, setPosition] = useState(0);
@@ -27,13 +27,15 @@ export function SongPlayerContextProvider({ children }) {
   }, []);
 
   // On song's set
+  const firstUpdate = useRef(true);
   useEffect(() => {
     const loadSound = async () => {
-      setSongDetails(allSongsFormDB[songIdx]);
+      const songFromDB = getSongById(songIdx);
+      setSongDetails(songFromDB);
       try {
-        const { sound } = await Audio.Sound.createAsync(
-          allSongsFormDB[songIdx].audioSource
-        );
+        const { sound } = await Audio.Sound.createAsync({
+          uri: songFromDB.source,
+        });
         setIsPlaying(false);
         setSound(sound);
 
@@ -47,7 +49,7 @@ export function SongPlayerContextProvider({ children }) {
             setPosition(status.positionMillis);
             setDuration(status.durationMillis);
             if (status.didJustFinish) {
-              changeSongByIdx(songIdx + 1);
+              changeSongByIdx(songIdx + 1, true);
             }
           }
         });
@@ -55,7 +57,10 @@ export function SongPlayerContextProvider({ children }) {
         return 0;
       }
     };
-    loadSound();
+
+    if (firstUpdate.current) {
+      firstUpdate.current = false;
+    } else loadSound();
   }, [songIdx]);
 
   // Song play/pause handler
@@ -68,7 +73,7 @@ export function SongPlayerContextProvider({ children }) {
       if (isPlaying) {
         await sound.playAsync();
       } else {
-        await sound.pauseAsync();
+        sound.pauseAsync();
       }
     };
     fn();
@@ -109,17 +114,17 @@ export function SongPlayerContextProvider({ children }) {
       setIsPlaying(!isPlaying);
     }
   }
-  function updateSoundPosition(newPosition) {
+  async function updateSoundPosition(newPosition) {
     if (!sound) return null;
-    sound.setPositionAsync(newPosition);
+    await sound.setPositionAsync(newPosition);
   }
-  function changeSongByIdx(idx) {
-    let moduloIdx = idx % allSongsFormDB.length;
-    if (moduloIdx < 0) moduloIdx += allSongsFormDB.length;
+  function changeSongByIdx(idx, isAutoPlay = false) {
+    let moduloIdx = idx % getPlaylistLength();
+    if (moduloIdx < 0) moduloIdx += getPlaylistLength();
 
     if (moduloIdx == songIdx) return 0;
 
-    updateSoundPosition(0);
+    setisAutoPlay(isAutoPlay);
     setIsPlaying(false);
     setSongIdx(moduloIdx);
   }
@@ -133,26 +138,29 @@ export function SongPlayerContextProvider({ children }) {
   function pauseSong() {
     setIsPlaying(false);
   }
+  function togglePlay() {
+    setIsPlaying(!isPlaying);
+  }
   function playNext() {
-    setisAutoPlay(true);
-    changeSongByIdx(songIdx + 1);
+    changeSongByIdx(songIdx + 1, true);
   }
   function playPrevious() {
-    changeSongByIdx(songIdx - 1);
+    changeSongByIdx(songIdx - 1, true);
   }
   return (
     <SongPlayerContext.Provider
       value={{
+        songDetails,
         position,
         duration,
         isPlaying,
-        songDetails,
         getDuration,
         updateSoundPosition,
         setPlaybackRate,
         changeSongByIdx,
         playSong,
         pauseSong,
+        togglePlay,
         playNext,
         playPrevious,
         playPauseHandler,

@@ -34,6 +34,7 @@ export const goToIcon = require("../assets/images/Other icons/go to Icon.png");
 export const optionDotsIcon = require("../assets/images/Other icons/option dots.png");
 export const XCloseIcon = require("../assets/images/Other icons/x icon.png");
 export const playNowIcon = require("../assets/images/Other icons/play icon.png");
+export const playingIcon = require("../assets/images/Other icons/playing.png");
 export const playNextIcon = require("../assets/images/Other icons/Play next icon.png");
 export const downloadIcon = require("../assets/images/Other icons/download icon.png");
 export const addIcon = require("../assets/images/Other icons/add to playlist icon.png");
@@ -47,6 +48,11 @@ export const songPlayIcons = {
   download: require("../assets/images/Player icons/download.png"),
   playing: require("../assets/images/Player icons/playing.png"),
   paused: require("../assets/images/Player icons/paused.png"),
+};
+export const tabbarPlayerIcons = {
+  paused: require("../assets/images/Player icons/paused-filled-brand-color.png"),
+  playing: require("../assets/images/Player icons/playing-brand-color.png"),
+  playNext: require("../assets/images/Player icons/play-next-filled-white.png"),
 };
 
 // Other
