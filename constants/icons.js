@@ -55,9 +55,6 @@ export const tabbarPlayerIcons = {
   playNext: require("../assets/images/Player icons/play-next-filled-white.png"),
 };
 
-// Other
-export const arrowUpIcon = require("../assets/images/Other icons/arrow up icon.png");
-
 // Tab icons
 export const tabIcons = {
   home: [
@@ -77,3 +74,12 @@ export const tabIcons = {
     require("../assets/images/tab icons/active/profile.png"),
   ],
 };
+
+export const cloudIcons = {
+  downloading: require("../assets/images/download cloud icons/downloading.png"),
+  neutral: require("../assets/images/download cloud icons/neutral.png"),
+  failed: require("../assets/images/download cloud icons/failed.png"),
+};
+
+// Other
+export const arrowUpIcon = require("../assets/images/Other icons/arrow up icon.png");

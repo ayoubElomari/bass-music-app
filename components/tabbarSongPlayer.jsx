@@ -69,15 +69,21 @@ export default function TabbarSongPlayer() {
         </Text>
       </Pressable>
       <View style={styles.controlsContainer}>
-        <Pressable style={[styles.playSongButton]} onPress={playPressedHandler}>
+        <Pressable
+          style={[styles.songPlayerButton, styles.playSongButton]}
+          onPress={playPressedHandler}
+        >
           <Image
-            style={[styles.playIcon]}
+            style={[styles.songPlayerIcon, styles.playIcon]}
             source={tabbarPlayerIcons[isPlaying ? "playing" : "paused"]}
           />
         </Pressable>
-        <Pressable style={styles.playNextButton} onPress={nextPressedHandler}>
+        <Pressable
+          style={[styles.songPlayerButton, styles.playNextButton]}
+          onPress={nextPressedHandler}
+        >
           <Image
-            style={[styles.playNextIcon]}
+            style={[styles.songPlayerIcon, styles.playNextIcon]}
             source={tabbarPlayerIcons.playNext}
           />
         </Pressable>
@@ -136,7 +142,7 @@ const styles = StyleSheet.create({
     marginBottom: -3,
   },
   songSubinfo: {
-    color: ThemeColors.brand.primary,
+    color: ThemeColors.text.secondary,
   },
 
   controlsContainer: {
@@ -144,21 +150,18 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-  },
-  playSongButton: {
     height: "100%",
   },
-  playNextButton: {
-    height: "100%",
+  songPlayerButton: {
+    height: "70%",
+    width: 18,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
-  playIcon: {
+  songPlayerIcon: {
     height: 20,
-    width: 15,
-    objectFit: "contain",
-  },
-  playNextIcon: {
-    width: 20,
-    height: 15,
+    width: 13,
     objectFit: "contain",
   },
 

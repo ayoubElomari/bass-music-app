@@ -36,6 +36,8 @@ export default function Song({ songData }) {
     songDetails,
     playSong,
     pauseSong,
+    position,
+    duration,
   } = useContext(SongPlayerContext);
 
   const getThumbnail = (thumbnailPath) => {
@@ -140,7 +142,16 @@ export default function Song({ songData }) {
           onPress={thumbnailPressHandler}
           delayLongPress={400}
           onLongPress={(_) => optionPressHandler(_, true)}
-          style={styles.songImageContainer}
+          style={[
+            styles.songImageContainer,
+            songData.id == songDetails.id && isPlaying
+              ? {
+                  borderColor: ThemeColors.brand.primary,
+                  borderWidth: 2,
+                  opacity: 0.8,
+                }
+              : {},
+          ]}
         >
           {/* Playlist image */}
           <Image
@@ -217,7 +228,18 @@ export default function Song({ songData }) {
           !showSongOptions ? { display: "none" } : songOptionStyles.songOptions,
         ]}
       >
-        <View style={songOptionStyles.horizontalSeperator}></View>
+        <View style={songOptionStyles.horizontalSeperator}>
+          <View
+            style={[
+              songOptionStyles.horizontalSeperatorTrack,
+              songData.id == songDetails.id
+                ? {
+                    width: (position / duration) * 100 + "%",
+                  }
+                : {},
+            ]}
+          ></View>
+        </View>
         <Pressable
           style={[
             songOptionStyles.songOptionButtons,
@@ -370,6 +392,12 @@ const songOptionStyles = StyleSheet.create({
     height: 1,
     backgroundColor: ThemeColors.glass.lighter,
   },
+  horizontalSeperatorTrack: {
+    width: 0,
+    height: "100%",
+    backgroundColor: ThemeColors.brand.primary,
+  },
+
   verticalSeperator: {
     height: "80%",
     width: 1,
