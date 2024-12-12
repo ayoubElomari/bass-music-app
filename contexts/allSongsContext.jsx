@@ -5,18 +5,7 @@ import * as FileSystem from "expo-file-system";
 export const allSongsContext = createContext();
 
 export function AllSongsContextProvider({ children }) {
-  const [allSongs, setAllSongs] = useState([]);
-  useEffect(() => {
-    let songs = [];
-
-    AllSongsJSON.forEach((songJson) => {
-      songs.push({
-        ...songJson,
-        source: songJson.source,
-      });
-    });
-    setAllSongs(songs);
-  }, []);
+  const [allSongs, setAllSongs] = useState(AllSongsJSON);
 
   useEffect(() => {
     // Changing the allsongs.json file using expo-file-system

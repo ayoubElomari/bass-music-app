@@ -24,7 +24,7 @@ export default function Queue() {
   const queueHeight = useAnimatedValue(0);
 
   function headerPressHandler() {
-    const animationDuration = 80;
+    const animationDuration = 100;
 
     if (isQueueClosed) {
       Animated.timing(queueHeight, {

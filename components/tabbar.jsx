@@ -101,7 +101,7 @@ export default function Tabbar({ state, descriptors, navigation }) {
 const styles = StyleSheet.create({
   tabBarContainer: {
     background: "none",
-    width: "90%",
+    width: "93%",
     position: "absolute",
     bottom: 25,
     left: "50%",

@@ -1,4 +1,4 @@
-import { Audio } from "expo-av";
+import { Audio, InterruptionModeAndroid, InterruptionModeIOS } from "expo-av";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { allSongsContext } from "./allSongsContext";
 import { playlistsContext } from "./playlistsContext";
@@ -24,7 +24,13 @@ export function SongPlayerContextProvider({ children }) {
   // Play song even in IOS silent mode
   useEffect(() => {
     Audio.setAudioModeAsync({
+      allowsRecordingIOS: false,
+      staysActiveInBackground: true,
+      interruptionModeIOS: InterruptionModeIOS.DuckOthers,
       playsInSilentModeIOS: true,
+      shouldDuckAndroid: true,
+      interruptionModeAndroid: InterruptionModeAndroid.DuckOthers,
+      playThroughEarpieceAndroid: false,
     });
   }, []);
 
