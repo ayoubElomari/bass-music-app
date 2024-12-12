@@ -6,107 +6,89 @@ import {
   StyleSheet,
   Pressable,
   Dimensions,
+  Animated,
+  useAnimatedValue,
 } from "react-native";
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import SongList from "../song components/SongList";
 import { ThemeColors } from "../../../constants/Colors";
-import { arrowUpIcon } from "../../../constants/icons";
 import { DefaultTextStyle } from "../../../constants/TextStyle";
-import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-} from "react-native-reanimated";
 import { allSongsContext } from "../../../contexts/allSongsContext";
+import { playlistsContext } from "../../../contexts/playlistsContext";
 
 const windowHeight = Dimensions.get("window").height;
 
 export default function Queue() {
   const [isHeaderPressed, setIsHeaderPressed] = useState(false);
-  const [previousHeight, setPreviousHeight] = useState(8);
-  const queueHeight = useSharedValue(8);
+  const [isQueueClosed, setIsQueueClosed] = useState(true);
+  const queueHeight = useAnimatedValue(0);
 
-  const panGesture = Gesture.Pan()
-    .onUpdate((e) => {
-      if (isHeaderPressed) {
-        let gestureX = e.absoluteY;
-        let absolutQueueHeight = 100 - (gestureX / windowHeight) * 100;
+  function headerPressHandler() {
+    const animationDuration = 80;
 
-        if (absolutQueueHeight < 8) absolutQueueHeight = 8;
-        if (absolutQueueHeight > 50) absolutQueueHeight = 50;
+    if (isQueueClosed) {
+      Animated.timing(queueHeight, {
+        toValue: 100,
+        duration: animationDuration,
+        useNativeDriver: false,
+      }).start();
+      setIsQueueClosed(false);
 
-        queueHeight.value = absolutQueueHeight;
-      }
-    })
-    .runOnJS(true)
-    .onEnd(() => {
-      let finalHeight = 8;
-      if (previousHeight == 8) {
-        if (queueHeight.value >= 10) {
-          finalHeight = 50;
-        } else {
-          finalHeight = 8;
-        }
-      } else {
-        if (queueHeight.value >= 40) {
-          finalHeight = 50;
-        } else {
-          finalHeight = 8;
-        }
-      }
-      queueHeight.value = finalHeight;
-      setIsHeaderPressed(false);
-      setPreviousHeight(finalHeight);
-    });
-
-  function pressHandler() {
-    if (queueHeight.value == 50) {
-      queueHeight.value = 8;
-      setPreviousHeight(8);
-    } else {
-      queueHeight.value = 50;
-      setPreviousHeight(50);
+      return 0;
     }
-    setIsHeaderPressed(false);
+    Animated.timing(queueHeight, {
+      toValue: 0,
+      duration: animationDuration,
+      useNativeDriver: false,
+    }).start();
+    setIsQueueClosed(true);
   }
-  const animatedStyle = useAnimatedStyle(() => ({
-    height: queueHeight.value + "%",
-  }));
 
   // Queue Content
-  const { getAllSongs } = useContext(allSongsContext);
+  const { getSongsByIdList } = useContext(allSongsContext);
+  const { queue } = useContext(playlistsContext);
+  const [queueSongs, setQueueSongs] = useState([]);
+  useEffect(() => {
+    setQueueSongs(getSongsByIdList(queue));
+  }, []);
 
-  function getQueue() {
-    return getAllSongs();
-  }
   return (
-    <Animated.View style={[styles.queueContainer, animatedStyle]}>
-      <GestureDetector gesture={panGesture}>
-        <Pressable
+    <Animated.View
+      style={[
+        styles.queueContainer,
+        {
+          height: queueHeight.interpolate({
+            inputRange: [0, 100],
+            outputRange: ["8%", "50%"],
+          }),
+        },
+      ]}
+    >
+      <Pressable
+        style={[
+          styles.queueHeader,
+          {
+            transform: [{ scale: isHeaderPressed ? 0.98 : 1 }],
+          },
+        ]}
+        onPressIn={() => setIsHeaderPressed(true)}
+        onPressOut={() => setIsHeaderPressed(false)}
+        onPress={headerPressHandler}
+      >
+        <View
           style={[
-            styles.queueHeader,
+            styles.queueIcon,
             {
-              transform: [{ scale: isHeaderPressed ? 0.98 : 1 }],
+              backgroundColor: isHeaderPressed
+                ? ThemeColors.brand.primary
+                : ThemeColors.components.light,
             },
           ]}
-          onPressIn={() => setIsHeaderPressed(true)}
-          onPress={pressHandler}
-        >
-          <View
-            style={[
-              styles.queueIcon,
-              {
-                backgroundColor: isHeaderPressed
-                  ? ThemeColors.brand.primary
-                  : ThemeColors.components.light,
-              },
-            ]}
-          ></View>
-          <Text style={DefaultTextStyle(14, "Medium")}>Queue</Text>
-        </Pressable>
-      </GestureDetector>
+        ></View>
+        <Text style={DefaultTextStyle(14, "Medium")}>Queue</Text>
+      </Pressable>
       <ScrollView style={styles.queueBody}>
-        <SongList songs={getQueue()} />
+        <SongList songs={queueSongs} fromPlaylistId={-1} />
       </ScrollView>
     </Animated.View>
   );

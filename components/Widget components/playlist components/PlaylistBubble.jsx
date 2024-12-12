@@ -9,7 +9,7 @@ export default function PlaylistBubble({ playlistData }) {
   const [pressDown, setPressDown] = useState(false);
 
   function pressHandler() {
-    router.navigate("playlist/1");
+    router.navigate("playlist/" + playlistData.id);
   }
 
   function getThumbnail() {

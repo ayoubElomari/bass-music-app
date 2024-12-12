@@ -12,15 +12,15 @@
     "songs": [0, 3]
   },
   {
-    "id": 0,
+    "id": 2,
     "name": "When in BMW chillin'",
     "auto_download": false,
     "songs": [2, 1, 3]
   },
   {
-    "id": 0,
+    "id": 3,
     "name": "For studying",
     "auto_download": false,
-    "songs": []
+    "songs": [4, 3, 2, 1]
   }
 ]

@@ -23,8 +23,9 @@ import {
 import { useHaptic } from "../../../hooks/useHaptics";
 import { router } from "expo-router";
 import { SongPlayerContext } from "../../../contexts/songPlayerContext";
+import { playlistsContext } from "../../../contexts/playlistsContext";
 
-export default function Song({ songData }) {
+export default function Song({ songData, fromPlaylistId = null }) {
   const songOptionsHapticFeedback = useHaptic("light");
   const [songPressDown, setSongPressDown] = useState(false);
   const [optionsPressDown, setOptionsPressDown] = useState(false);
@@ -44,9 +45,14 @@ export default function Song({ songData }) {
     return randomThumbnail(2);
   };
   function songPressHandler(redirect = true) {
-    changeSongByIdx(songData.id, true);
+    changeSongByIdx({
+      id: songData.id,
+      isAutoPlay: true,
+      fromPlaylistId,
+    });
     if (redirect) router.navigate("Song player/player");
   }
+
   function thumbnailPressHandler() {
     songPressHandler(!showSongOptions);
     if (songDetails.id == songData.id && showSongOptions) {
@@ -229,7 +235,8 @@ export default function Song({ songData }) {
         ]}
       >
         <View style={songOptionStyles.horizontalSeperator}>
-          <View
+          {/* Player Track
+           <View
             style={[
               songOptionStyles.horizontalSeperatorTrack,
               songData.id == songDetails.id
@@ -238,7 +245,7 @@ export default function Song({ songData }) {
                   }
                 : {},
             ]}
-          ></View>
+          ></View> */}
         </View>
         <Pressable
           style={[

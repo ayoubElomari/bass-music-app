@@ -13,7 +13,6 @@ import { DefaultTextStyle } from "../../constants/TextStyle";
 import { arrowUpIcon, randomThumbnail } from "../../constants/icons";
 import { LinearGradient } from "expo-linear-gradient";
 import Player from "../../components/Widget components/song player components/PlayerComponent";
-import SongList from "../../components/Widget components/song components/SongList";
 import Queue from "../../components/Widget components/song player components/queue";
 
 export default function SongPlayer() {

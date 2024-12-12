@@ -1,12 +1,7 @@
 import { View, Text, StyleSheet, Image, Pressable } from "react-native";
 import { DefaultTextStyle } from "../constants/TextStyle";
 import { ThemeColors } from "../constants/Colors";
-import {
-  playNextIcon,
-  playNowIcon,
-  randomThumbnail,
-  tabbarPlayerIcons,
-} from "../constants/icons";
+import { randomThumbnail, tabbarPlayerIcons } from "../constants/icons";
 import { useContext, useState } from "react";
 import { SongPlayerContext } from "../contexts/songPlayerContext";
 import { router } from "expo-router";

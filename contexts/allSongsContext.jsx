@@ -28,15 +28,38 @@ export function AllSongsContextProvider({ children }) {
   }
   function getSongById(id) {
     if (id < 0) return {};
-    let songId = allSongs.findIndex((s) => s.id == id);
-    return allSongs[songId];
+    let song = allSongs.find((s) => s.id == id);
+
+    return song;
   }
-  function getPlaylistLength() {
+  function getSongsByIdList(idList) {
+    return idList.map((id) => allSongs.find((s) => s.id == id));
+  }
+  function getAllSongsPlaylistLength() {
     return allSongs.length;
   }
+
+  // All songs Playlist
+  const [allSongsPlaylist, setAllSongsPlaylist] = useState({});
+  useEffect(() => {
+    const songIdxs = allSongs.map((s) => s.id);
+
+    setAllSongsPlaylist({
+      id: -1,
+      name: "All Songs",
+      auto_download: false,
+      songs: songIdxs,
+    });
+  }, [allSongs]);
   return (
     <allSongsContext.Provider
-      value={{ getAllSongs, getSongById, getPlaylistLength }}
+      value={{
+        getAllSongs,
+        getSongById,
+        getSongsByIdList,
+        getAllSongsPlaylistLength,
+        allSongsPlaylist,
+      }}
     >
       {children}
     </allSongsContext.Provider>

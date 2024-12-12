@@ -15,7 +15,7 @@ export default function InlinePlaylist({ playlistData }) {
   const [playlistThumbnails, setPlaylistThumbnails] = useState([]);
 
   function pressHandler() {
-    router.navigate("playlist/1");
+    router.navigate("playlist/" + playlistData.id);
   }
 
   function setupThumbnails() {
@@ -54,8 +54,8 @@ export default function InlinePlaylist({ playlistData }) {
           style={[DefaultTextStyle(10), styles.playlistSubInfo]}
           numberOfLines={1}
         >
-          {playlistData.numberOfSongs} song
-          {playlistData.numberOfSongs != 1 ? "s" : ""}
+          {playlistData.songs.length} song
+          {playlistData.songs.length != 1 ? "s" : ""}
         </Text>
       </View>
       <Pressable

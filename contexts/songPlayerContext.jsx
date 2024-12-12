@@ -1,18 +1,20 @@
 import { Audio } from "expo-av";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { getSongs } from "../server/dbSongAccess";
 import { allSongsContext } from "./allSongsContext";
+import { playlistsContext } from "./playlistsContext";
 
 export const SongPlayerContext = createContext();
 
 export function SongPlayerContextProvider({ children }) {
-  const { getSongById, getPlaylistLength } = useContext(allSongsContext);
+  const { getSongById, allSongsPlaylist } = useContext(allSongsContext);
+  const { queue, setQueue, getPlaylistById } = useContext(playlistsContext);
 
   // playnext handler right here:
   const [isAutoPlay, setisAutoPlay] = useState(false);
 
   // General player variables
-  const [songIdx, setSongIdx] = useState(-1);
+  const [songId, setSongId] = useState(-1);
+  const [songQueueIdx, setSongQueueIdx] = useState(0);
   const [songDetails, setSongDetails] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [sound, setSound] = useState();
@@ -30,7 +32,7 @@ export function SongPlayerContextProvider({ children }) {
   const firstUpdate = useRef(true);
   useEffect(() => {
     const loadSound = async () => {
-      const songFromDB = getSongById(songIdx);
+      const songFromDB = getSongById(songId);
       setSongDetails(songFromDB);
       try {
         const { sound } = await Audio.Sound.createAsync({
@@ -49,7 +51,7 @@ export function SongPlayerContextProvider({ children }) {
             setPosition(status.positionMillis);
             setDuration(status.durationMillis);
             if (status.didJustFinish) {
-              changeSongByIdx(songIdx + 1, true);
+              changeSongByIdx(songId + 1, true);
             }
           }
         });
@@ -61,7 +63,7 @@ export function SongPlayerContextProvider({ children }) {
     if (firstUpdate.current) {
       firstUpdate.current = false;
     } else loadSound();
-  }, [songIdx]);
+  }, [songId]);
 
   // Song play/pause handler
   useEffect(() => {
@@ -118,15 +120,45 @@ export function SongPlayerContextProvider({ children }) {
     if (!sound) return null;
     await sound.setPositionAsync(newPosition);
   }
-  function changeSongByIdx(idx, isAutoPlay = false) {
-    let moduloIdx = idx % getPlaylistLength();
-    if (moduloIdx < 0) moduloIdx += getPlaylistLength();
+  function changeSongByIdx({
+    id = null,
+    idx = null,
+    isAutoPlay = false,
+    fromPlaylistId = null,
+  }) {
+    // This function needs a lot of optimization!!!!
 
-    if (moduloIdx == songIdx) return 0;
+    // We create a temporary queue
+    //// depending on the playlist the song pressed is from, this temporary queue is set
+    //// It could be a playlist, all songs or the previous queue
+    let TempQueue = [];
+    if (fromPlaylistId === null) {
+      TempQueue = allSongsPlaylist.songs;
+    } else if (fromPlaylistId === -1) {
+      TempQueue = queue;
+    } else {
+      TempQueue = getPlaylistById(fromPlaylistId).songs;
+    }
+
+    let newSongId;
+    if (id) {
+      // If a song's id is passed, we do the following:
+      newSongId = id;
+      setSongQueueIdx(queue.findIndex((x) => x == id));
+    } else {
+      // If an index is passed, we do the following instead:
+      let moduloIdx = idx % TempQueue.length;
+      if (moduloIdx < 0) moduloIdx += TempQueue.length;
+      setSongQueueIdx(moduloIdx);
+      newSongId = TempQueue[moduloIdx];
+    }
+    if (fromPlaylistId !== -1) setQueue(TempQueue);
+
+    if (newSongId == songId) return 0;
 
     setisAutoPlay(isAutoPlay);
     setIsPlaying(false);
-    setSongIdx(moduloIdx);
+    setSongId(newSongId);
   }
   function setPlaybackRate(rate) {
     if (!sound) return null;
@@ -142,10 +174,18 @@ export function SongPlayerContextProvider({ children }) {
     setIsPlaying(!isPlaying);
   }
   function playNext() {
-    changeSongByIdx(songIdx + 1, true);
+    changeSongByIdx({
+      idx: songQueueIdx + 1,
+      isAutoPlay: true,
+      fromPlaylistId: -1,
+    });
   }
   function playPrevious() {
-    changeSongByIdx(songIdx - 1, true);
+    changeSongByIdx({
+      idx: songQueueIdx - 1,
+      isAutoPlay: true,
+      fromPlaylistId: -1,
+    });
   }
   return (
     <SongPlayerContext.Provider

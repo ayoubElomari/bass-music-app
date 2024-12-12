@@ -13,12 +13,24 @@ import SongList from "../../components/Widget components/song components/SongLis
 import Header from "../../components/header";
 import { DefaultTextStyle } from "../../constants/TextStyle";
 import { ThemeColors } from "../../constants/Colors";
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { allSongsContext } from "../../contexts/allSongsContext";
+import { useLocalSearchParams } from "expo-router";
+import { playlistsContext } from "../../contexts/playlistsContext";
 
 export default function PlaylistPage() {
-  const { getAllSongs } = useContext(allSongsContext);
+  const localParams = useLocalSearchParams();
+  const { getSongsByIdList } = useContext(allSongsContext);
+  const { getPlaylistById } = useContext(playlistsContext);
 
+  const [playlistData, setPlaylistData] = useState(
+    getPlaylistById(+localParams.id)
+  );
+  const [playlistSongs, setPlaylistSongs] = useState(
+    getSongsByIdList(playlistData.songs)
+  );
+
+  // Animation
   const scrollAnimationValue = useAnimatedValue(0);
   const songContainerGradientOpacity = useAnimatedValue(1);
 
@@ -73,10 +85,11 @@ export default function PlaylistPage() {
         ></LinearGradient>
         <View style={[styles.playlistDetailsContainer]}>
           <Text style={[DefaultTextStyle(20, "Medium"), styles.playlistName]}>
-            Chill ahh array
+            {playlistData.name}
           </Text>
           <Text style={[DefaultTextStyle(14), styles.playlistDetails]}>
-            15 songs
+            {playlistData.songs.length} song
+            {playlistData.songs.length == 1 ? "" : "s"}
           </Text>
         </View>
       </View>
@@ -94,7 +107,7 @@ export default function PlaylistPage() {
       >
         <ScrollView onScroll={scrollHandler} style={styles.playlistSongs}>
           <View style={styles.horizantalPadding}></View>
-          <SongList songs={getAllSongs()} />
+          <SongList songs={playlistSongs} fromPlaylistId={playlistData.id} />
           <View
             style={[styles.horizantalPadding, styles.horizantalPaddingBottom]}
           >
