@@ -1,18 +1,8 @@
 // Dev
-export const devThumbnail = require("../assets/images/Dev/Example thumbnail.jpg");
-export const randomThumbnail = (idx = -1) => {
-  const thumbnails = [
-    require("../assets/images/Dev/Example thumbnail 2.jpg"),
-    require("../assets/images/Dev/Example thumbnail 3.png"),
-    require("../assets/images/Dev/Example thumbnail 4.jpg"),
-    require("../assets/images/Dev/Example thumbnail 5.jpg"),
-    require("../assets/images/Dev/Example thumbnail 6.jpg"),
-    require("../assets/images/Dev/Example thumbnail 7.jpg"),
-    require("../assets/images/Dev/Example thumbnail 8.webp"),
-  ];
-  let randomInt = 4;
-  return thumbnails[idx == -1 ? randomInt : idx];
-};
+// Placeholder art: the app's own icon stands in for song covers
+export const devThumbnail = require("../assets/images/branding/icon.png");
+
+export const randomThumbnail = (idx = -1) => devThumbnail;
 
 // Brand
 export const appLogo = require("../assets/images/branding/Bass-Logo.png");
